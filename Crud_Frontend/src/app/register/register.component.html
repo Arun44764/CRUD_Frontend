@@ -1,0 +1,96 @@
+<nav class="navbar navbar-expand-lg navbar-dark" style="background: linear-gradient(to right, teal 48%, blue 70%);">
+    <div class="container-fluid">
+        <a class="navbar-brand" routerLink="/home">CRUDAPP</a>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent"
+            aria-controls="navbarContent" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarContent">
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                <li class="nav-item">
+                    <a class="nav-link active" routerLink="/home">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link active" routerLink="/Register">Registration</a>
+                </li>
+            </ul>
+
+            <form class="d-flex" role="search">
+                <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search">
+                <button class="btn btn-light" type="submit">Search</button>
+            </form>
+        </div>
+    </div>
+</nav>
+
+
+<div class="container mt-4" style="border: 1px solid #ccc; border-radius: 15px; padding: 30px; max-width: 500px;">
+
+    <h3 class="text-center">Student Form</h3>
+    <hr>
+
+    <form #studentForm="ngForm" (ngSubmit)="onSubmit(studentForm)" novalidate>
+
+        <!-- First Name -->
+        <div class="mb-3">
+            <label>First Name</label>
+            <input type="text" name="first_name" class="form-control" [(ngModel)]="student.first_name" required
+                minlength="2" pattern="^[A-Za-z ]+$" #first_name="ngModel" />
+            <small *ngIf="first_name.invalid && first_name.touched" class="text-danger">
+                First Name is required (only letters, min 2 chars)
+            </small>
+        </div>
+
+        <!-- Last Name -->
+        <div class="mb-3">
+            <label>Last Name</label>
+            <input type="text" name="last_name" class="form-control" [(ngModel)]="student.last_name" required
+                minlength="2" pattern="^[A-Za-z ]+$" #last_name="ngModel" />
+            <small *ngIf="last_name.invalid && last_name.touched" class="text-danger">
+                Last Name is required (only letters, min 2 chars)
+            </small>
+        </div>
+
+        <!-- Email -->
+        <div class="mb-3">
+            <label>Email</label>
+            <input type="email" name="email" class="form-control" [(ngModel)]="student.email" required
+                #email="ngModel" />
+            <small *ngIf="email.invalid && email.touched" class="text-danger">
+                Enter valid Email
+            </small>
+        </div>
+
+        <!-- Phone Number -->
+        <div class="mb-3">
+            <label>Phone Number</label>
+            <input type="text" name="phone" class="form-control" [(ngModel)]="student.phone" required
+                pattern="^[0-9]{10}$" #phone="ngModel" />
+            <small *ngIf="phone.invalid && phone.touched" class="text-danger">
+                Enter valid 10-digit phone number
+            </small>
+        </div>
+
+        <!-- Submit Button -->
+
+
+        <div class="row mt-4">
+            <div class="col-6 text-end">
+                <button type="button" class="btn btn-primary" (click)="goHome()">Home</button>
+            </div>
+            <div class="col-6">
+                <button type="submit" class="btn btn-success" [disabled]="studentForm.invalid">
+                    Submit
+                </button>
+            </div>
+        </div>
+    </form>
+
+</div>
+
+
+
+
+
